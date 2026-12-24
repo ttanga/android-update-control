@@ -1,5 +1,8 @@
 plugins { id 'com.android.application' }
 
+def releaseVersionCode = providers.gradleProperty('VERSION_CODE').orElse('1').get().toInteger()
+def releaseVersionName = providers.gradleProperty('VERSION_NAME').orElse('0.1.0').get()
+
 android {
     namespace 'com.ttanga.updatecontrol'
     compileSdk 35
@@ -8,8 +11,8 @@ android {
         applicationId 'com.ttanga.updatecontrol'
         minSdk 26
         targetSdk 35
-        versionCode (project.findProperty('VERSION_CODE') ?: '1').toInteger()
-        versionName project.findProperty('VERSION_NAME') ?: '0.1.0'
+        versionCode releaseVersionCode
+        versionName releaseVersionName
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
