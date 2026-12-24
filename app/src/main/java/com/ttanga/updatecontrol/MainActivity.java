@@ -124,7 +124,7 @@ public final class MainActivity extends Activity {
         control.setEnabled(false);
         control.setOnCheckedChangeListener((button, checked) -> {
             if (updatingUi || remote == null) return;
-            button.setEnabled(false);
+            setControlsEnabled(false);
             status.setText("Применяю изменение…");
             executor.execute(() -> {
                 String result;
