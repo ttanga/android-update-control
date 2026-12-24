@@ -11,7 +11,7 @@ import java.util.Set;
 
 public final class CommandService extends ICommandService.Stub {
     @Override
-    protected boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
+    public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
         if (code == 16777115) {
             System.exit(0);
             return true;
