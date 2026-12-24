@@ -1,0 +1,2 @@
+-keep class com.ttanga.updatecontrol.CommandService { *; }
+-keep interface com.ttanga.updatecontrol.ICommandService { *; }
